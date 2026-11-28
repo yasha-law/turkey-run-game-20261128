@@ -73,6 +73,20 @@ class Game {
     this.sound.stopMusic();
     if (escaped) this.sound.escapeArpeggio();
     else this.sound.alarmSting();
+    // Personal best, kept in the browser so it survives between runs.
+    this.best = 0;
+    this.newBest = false;
+    try {
+      this.best = Number(localStorage.getItem('gobbleRunBest')) || 0;
+      if (this.score > this.best) {
+        this.best = this.score;
+        this.newBest = true;
+        localStorage.setItem('gobbleRunBest', String(this.best));
+      }
+    } catch {
+      this.best = this.score; // storage unavailable: show this run as the mark
+      this.newBest = false;
+    }
   }
 
   // --- callbacks used by world.js -----------------------------------------
@@ -205,6 +219,8 @@ class Game {
       drawEndScreen(ctx, {
         escaped: this.state === 'escaped',
         score: this.score,
+        best: this.best || this.score,
+        newBest: Boolean(this.newBest),
         meters: this.meters,
         corn: this.corn,
         seconds: this.elapsed,

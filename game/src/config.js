@@ -25,7 +25,10 @@ export const TURKEY_JUMP_VELOCITY = -800;
 
 // Farmer pacing: he starts a touch slower than the turkey's cruise speed
 // and gains a steady speed bonus the longer the chase runs, capped per
-// stage so later stages press harder.
+// stage so later stages press harder. Every cap stays below the turkey's
+// dash speed (342), so a dashing turkey can always hold the gap — the
+// pressure comes from his lunges and the hazards, never from a chase the
+// player mathematically cannot win.
 export const FARMER_BASE_SPEED = 232;
 export const FARMER_SPEED_RAMP = 1.35; // extra px/s gained per second of chase
 export const FARMER_LUNGE_RANGE = 118;
@@ -61,7 +64,7 @@ export const STAGES = [
     name: 'The Kitchen',
     from: 800,
     to: 1200,
-    farmerCap: 352,
+    farmerCap: 334,
     sky: ['#5d6672', '#454e5a', '#333b45'],
     ground: '#8d9299',
     groundDark: '#6f747b',

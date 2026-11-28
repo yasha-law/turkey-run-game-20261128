@@ -89,7 +89,7 @@ export function drawTitleScreen(ctx, view) {
 // --------------------------------------------------------------------- end
 
 export function drawEndScreen(ctx, view) {
-  const { escaped, score, meters, corn, seconds, buttons, mouse, time } = view;
+  const { escaped, score, best, newBest, meters, corn, seconds, buttons, mouse, time } = view;
   // Dim the frozen game behind the panel.
   ctx.fillStyle = 'rgba(24,10,2,0.62)';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -128,6 +128,14 @@ export function drawEndScreen(ctx, view) {
   });
   ctx.restore();
   if (!escaped) drawNetOver(ctx, VIEW_W / 2, 268);
+
+  // Personal best, on its own line between the scene and the stats.
+  ctx.font = 'bold 16px Georgia, serif';
+  ctx.fillStyle = newBest ? '#4c7a3f' : 'rgba(58,31,13,0.75)';
+  ctx.fillText(
+    newBest ? '\u2605 New personal best! \u2605' : `Personal best:  ${best}`,
+    VIEW_W / 2, 297,
+  );
 
   // Stats.
   ctx.font = '19px Georgia, serif';
